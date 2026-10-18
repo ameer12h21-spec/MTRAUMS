@@ -1,0 +1,28 @@
+# Interpreter, offline dependency pack, built releases
+.venv/
+wheels/
+release/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Live operator data and secrets - this repository must never hold any of it
+data/
+.env
+*.key
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+initial-admin-password.txt
+
+# Photographs of real students, kept off the repository on purpose
+samples/
+datasets/
+training/runs/
+
+# Windows and editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MTRAUMS - Management Login</title>
+  <link rel="icon" type="image/png" href="/static/logo.png?v=20261018-aums21c">
+  <script src="/static/theme.js?v=20261018-aums21c"></script>
+  <link rel="stylesheet" href="/static/styles.css?v=20261018-aums21c">
+</head>
+<body>
+  <div class="auth-shell">
+    <section class="auth-panel">
+      <div class="auth-hero">
+        <div class="brand">
+          <img class="brand-mark" src="/static/logo.png?v=20261018-aums21c" alt="MTRAUMS" width="46" height="46">
+          <div class="brand-text">
+            <strong>MTRAUMS</strong>
+            <small>Attendance &amp; Uniform Management System</small>
+          </div>
+        </div>
+        <h2>Face at the door, uniform on camera, record in the mail.</h2>
+        <ul class="points">
+          <li><span><b>Enrol</b> five poses per student and the engine keeps their template encrypted on this machine.</span></li>
+          <li><span><b>Verify</b> shirt, trousers, shoes, tie and both badges from one stand in front of the kiosk.</span></li>
+          <li><span><b>Report</b> attendance and uniform compliance to each student by e-mail, once a day or on every visit.</span></li>
+          <li><span><b>Audit</b> every camera attempt and every console action in one searchable log.</span></li>
+        </ul>
+        <p class="footnote">Runs offline on the classroom computer. No frame is uploaded anywhere.</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-top">
+          <p class="eyebrow">Administration</p>
+          <button id="theme-toggle" class="icon-button" type="button" title="Switch between light and dark"></button>
+        </div>
+        <h1>Management login</h1>
+        <p class="muted">Sign in to manage students, face data, attendance records, uniform checks and settings.</p>
+        <form id="login-form">
+          <label>Database
+            <select id="database"></select>
+          </label>
+          <p class="hint">Each database keeps its own administrator password. Signing in also makes the
+            chosen database active for the attendance kiosk.</p>
+          <label>Username<input id="username" value="admin" required autocomplete="username"></label>
+          <label>Password<input id="password" type="password" required autocomplete="current-password"></label>
+          <button class="primary" type="submit">Open dashboard</button>
+        </form>
+        <p id="login-error" class="error"></p>
+
+        <div class="db-tools">
+          <p class="hint"><b>Forgotten the password?</b> A database cannot be unlocked, but the
+            system is not lost: start an empty one, or add a previous one that is still on this
+            computer or was forwarded to it, then sign in to that.</p>
+          <label>New database name
+            <input id="new-db-name" placeholder="for example term-2" autocomplete="off">
+          </label>
+          <button id="create-db" class="secondary" type="button">Create and open a new database</button>
+          <label>Existing database file
+            <input id="db-file" type="file" accept=".db,application/x-sqlite3">
+          </label>
+          <button id="import-db" class="secondary" type="button">Add a database from a file</button>
+          <p id="db-tool-message" class="note" hidden></p>
+        </div>
+
+        <a href="/" class="text-button">← Back to the attendance kiosk</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js?v=20261018-aums21c"></script>
+</body>
+</html>

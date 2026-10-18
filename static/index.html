@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MTRAUMS - Attendance and Uniform Kiosk</title>
+  <link rel="icon" type="image/png" href="/static/logo.png?v=20261018-aums21c">
+  <script src="/static/theme.js?v=20261018-aums21c"></script>
+  <link rel="stylesheet" href="/static/styles.css?v=20261018-aums21c">
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+
+  <main id="public-view" class="public-shell">
+    <header class="public-header">
+      <div class="brand">
+        <img class="brand-mark" src="/static/logo.png?v=20261018-aums21c" alt="MTRAUMS" width="42" height="42">
+        <div class="brand-text">
+          <strong>MTRAUMS</strong>
+          <small>Attendance &amp; Uniform Management System</small>
+        </div>
+      </div>
+      <div class="header-status">
+        <span id="public-engine-badge" class="badge">checking engine…</span>
+        <span id="public-fps" class="badge">idle</span>
+        <button id="theme-toggle" class="icon-button" type="button" title="Switch between light and dark"></button>
+      </div>
+    </header>
+
+    <section class="kiosk-grid">
+      <div class="stage-col">
+        <div class="stage" id="kiosk-stage">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="stage-scan" aria-hidden="true"></div>
+          <div id="stage-hint" class="stage-hint">Camera is off</div>
+        </div>
+
+        <div class="stage-bar">
+          <div class="capture-row">
+            <button class="primary" id="start-camera" type="button">Start camera</button>
+            <button class="secondary" id="stop-camera" type="button" disabled>Stop</button>
+            <button class="secondary" id="recognize" type="button" disabled>Scan now</button>
+          </div>
+          <label class="switch-row">
+            <input type="checkbox" id="uniform-live" checked>
+            <span>Check uniform while scanning</span>
+          </label>
+          <p class="privacy">Frames are analysed on this computer only. Nothing is uploaded.</p>
+        </div>
+      </div>
+
+      <aside class="stage-side">
+        <div id="result-card" class="result-card">
+          <div class="verify-ring" aria-hidden="true"></div>
+          <p class="eyebrow" id="result-eyebrow">STATUS</p>
+          <h2 id="result-title">Ready</h2>
+          <p id="result-detail" class="muted">Start the camera, then stand inside the guide and look at it.</p>
+          <div class="progress" id="result-progress" hidden aria-hidden="true"><i></i></div>
+          <ul id="result-items" class="check-list"></ul>
+          <p id="result-prompt" class="show-next" hidden></p>
+        </div>
+
+        <ul class="kiosk-steps">
+          <li><b>1</b><span><strong>Look at the camera.</strong> Your face is matched against the enrolled students.</span></li>
+          <li><b>2</b><span><strong>Show your uniform.</strong> Shirt, trousers, shoes, tie and both badges tick off as the camera confirms them.</span></li>
+          <li><b>3</b><span><strong>Hold still for a moment.</strong> The record is saved and mailed, then it looks for the next student.</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <footer class="public-footer">
+      <span>Attendance is marked once per student per day.</span>
+      <a href="/login" class="text-button anchor-button">Management dashboard</a>
+    </footer>
+  </main>
+
+  <script src="/static/app.js?v=20261018-aums21c"></script>
+</body>
+</html>

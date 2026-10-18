@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MTRAUMS - Management Dashboard</title>
+  <link rel="icon" type="image/png" href="/static/logo.png?v=20261018-aums21c">
+  <script src="/static/theme.js?v=20261018-aums21c"></script>
+  <link rel="stylesheet" href="/static/styles.css?v=20261018-aums21c">
+</head>
+<body>
+  <div id="app-view">
+    <header class="topbar">
+      <div class="brand">
+        <button id="nav-toggle" class="icon-button nav-toggle" type="button" aria-label="Open navigation" title="Open navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+        <img class="brand-mark small" src="/static/logo.png?v=20261018-aums21c" alt="MTRAUMS" width="32" height="32">
+        <div class="brand-text">
+          <strong>MTRAUMS</strong>
+          <small id="build-label">management console</small>
+        </div>
+        <div class="header-status">
+          <span id="engine-badge" class="badge">checking engine…</span>
+          <span id="database-badge" class="badge"></span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="user-chip"><span class="avatar" id="user-avatar" aria-hidden="true"></span><span id="user-label"></span></span>
+        <button id="theme-toggle" class="icon-button" type="button" title="Switch between light and dark"></button>
+        <button id="kiosk-link" class="secondary" type="button">Attendance kiosk</button>
+        <button id="logout" class="text-button" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="rail-head">
+          <p class="eyebrow">Console</p>
+          <button id="nav-close" class="icon-button" type="button" aria-label="Close navigation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+          </button>
+        </div>
+
+        <p class="rail-section">Capture</p>
+        <button data-page="enrollment" class="nav-item">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>
+          <span>Enrollment</span>
+        </button>
+
+        <p class="rail-section">Records</p>
+        <button data-page="attendance" class="nav-item">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 4v4M16 4v4M9 15l2 2 4-4"/></svg>
+          <span>Attendance</span>
+        </button>
+        <button data-page="uniform" class="nav-item">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 6.6-7 9-4-2.4-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>Uniform</span>
+        </button>
+        <button data-page="students" class="nav-item">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-4.6 5.5-4.6s5.5 1.6 5.5 4.6M16.5 6.2a3 3 0 010 5.6M18 14.8c2.2.5 3.5 2 3.5 4.2"/></svg>
+          <span>Students</span>
+        </button>
+
+        <p class="rail-section">System</p>
+        <button data-page="settings" class="nav-item">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+          <span>Settings</span>
+        </button>
+        <button data-page="audit" class="nav-item">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+          <span>Logs</span>
+        </button>
+
+        <div class="rail-foot">
+          <p class="rail-note">Everything runs on this machine. Frames never leave it.</p>
+        </div>
+      </nav>
+
+      <section class="content">
+        <article id="page-enrollment" class="page" hidden></article>
+        <article id="page-attendance" class="page" hidden></article>
+        <article id="page-uniform" class="page" hidden></article>
+        <article id="page-students" class="page" hidden></article>
+        <article id="page-settings" class="page" hidden></article>
+        <article id="page-audit" class="page" hidden></article>
+      </section>
+    </div>
+  </div>
+
+  <button class="scrim" id="nav-scrim" type="button" aria-label="Close navigation" hidden></button>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js?v=20261018-aums21c"></script>
+</body>
+</html>

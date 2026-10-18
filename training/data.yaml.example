@@ -1,0 +1,16 @@
+# Template for a re-trained uniform detector.
+# Copy it next to your own image split and adjust, or keep the Roboflow layout
+# that datasets/uniform/data.yaml already uses.
+#
+# The order below is NOT free to change: it is the order the exported labels are
+# numbered in, and app/uniform.py reports results using these names. Reordering
+# it silently relabels every box the model produces.
+
+# Omit `path:` and Ultralytics resolves the splits relative to this file, so the
+# dataset keeps working when the project moves.
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 6
+names: [black_shoes, college_logo_badge, department_year_badge, tie, uniform_pants, uniform_shirt]

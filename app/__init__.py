@@ -1,0 +1,1 @@
+"""Offline attendance system package."""

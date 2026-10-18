@@ -1,0 +1,13 @@
+# Normalise text files on checkout, but keep the launchers as Windows wrote them:
+# cmd.exe reads batch labels and goto targets best with CRLF.
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Never let git touch a binary payload
+*.pt binary
+*.onnx binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.whl binary
